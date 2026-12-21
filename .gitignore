@@ -1,0 +1,40 @@
+# ---- build outputs ----
+*.o
+*.obj
+*.exp
+*.lib
+*.dll
+*.asi
+build/
+obj/
+out/
+
+# ---- runtime / game-derived assets (never published) ----
+# Generated tables, fonts, atlases, pages, extracted audio and official/derived text.
+SC2Subtitle/
+data/
+VideoSubs/
+localization/
+package/
+backup/
+temp/
+*.bgra
+*.dxt3
+*.ttf
+*.otf
+*.int
+*.u
+*.uax
+*.usx
+*.wav
+*.bik
+
+# ---- python ----
+__pycache__/
+*.pyc
+
+# ---- editor / OS ----
+.vs/
+.vscode/
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,44 @@
+# SC2Subtitle.asi 配置
+# 位置：<游戏>\system\SC2Subtitle\SC2Subtitle.yaml；相对路径以本文件所在目录为基准
+# 格式：[键]=值，`#` 后为注释；改完重启游戏生效
+
+# ---------- 显示 ----------
+[font]=WenQuanYi.Bitmap.Song.16px.ttf  # 默认字体（GDI 兜底/缺字）
+[line_height]=1.2                      # 行高倍数（三条通道共用）
+
+# ---------- 主字幕框（SCSC 式：SPEECH + 非 bark TALK）----------
+[size]=16                              # 480p 字号（WQY16@16 出 14px 字形）
+[background_transparency]=75           # 黑底透明度 0-100
+[linger]=1000                          # 音频结束后停留 ms
+[speech]=true                          # 主框显示关卡文本 speech（AEPattern::Talk 命中 speech_catalog）
+[speech_native]=false                  # 把 AEPattern::Speech 原文也镜像到主框（默认关，避免与左上角原通信框重复）
+[speech_catalog]=true                  # 读取 Subtitle_speech.txt，按 (类名, 声音名) 用 Core Localize 取样关卡文本
+[talk]=true                            # 主框显示非 bark Talk（按 SND 事件 id 查 Subtitle_talk.txt [SubTitle]）
+
+# ---------- bark 框（仅 EPawn::_Talk 独立调用 = bark）----------
+[bark_channel]=true                    # bark 框显示开关
+[bark_size]=14                         # 480p 字号
+[bark_transparency]=75                 # 黑底透明度 0-100
+[bark_linger]=500                      # 音频时长后继续停留 ms
+[bark_wrap]=*                          # 文本两侧装饰（空=不装饰；旧 talk_* 配置名仍兼容）
+
+# ---------- 过场视频 ----------
+[video]=true                           # 接管过场视频字幕（Bink + SRT）
+[video_size]=16                        # 480p 字号
+[video_transparency]=75                # 黑底透明度 0-100
+
+# ---------- 字体度量 ----------
+[font_px]=16                           # 字形最大字号（0=跟随引擎）
+[size_scale]=1.0                       # 字号缩放
+[text_gain]=35                         # RGB 亮度增益 %
+[glyph_inset]=0.5                      # 字形左右内缩（画布像素）
+[text_style]=auto                      # auto | alpha | add
+[sub_color]=FFFFFFFF                   # 字幕颜色 AARRGGBB
+[sub_y_pct]=91.7                       # 最后一行位置（屏高百分比）
+[sub_width_pct]=80                     # 字幕框宽 %（居中，左右各留 10%）
+[sub_align]=center                     # center | left
+[sub_max_lines]=0                      # 0=不限；>0=只保留最后 N 行
+
+# ---------- 调试 ----------
+[debug]=5                              # 位掩码：1=日志 4=崩溃转储；0=全关
+[crash_full]=false                     # true=崩溃 MiniDump 追加完整内存（默认只含模块/线程/间接引用内存）
